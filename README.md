@@ -33,14 +33,10 @@ The agents are published as tools through the [Model Context Protocol](https://m
 
 ## Architecture
 
-```
-┌─────────────────┐   HTTP    ┌──────────────────────┐   API    ┌──────────────┐
-│  React + Vite   │ ────────► │  Node.js MCP server  │ ───────► │  Groq        │
-│  (Vercel)       │           │  (Render, Docker)    │          │  gpt-oss     │
-└─────────────────┘           └──────────────────────┘          └──────────────┘
-   Symptom Checker                tool registry
-   Marketplace                    pipeline orchestrator
-   MCP Console                    execution logs
+```mermaid
+flowchart LR
+  UI[React + Vite frontend - Vercel<br/>Symptom Checker, Marketplace, MCP Console] -->|HTTP| MCP[Node.js MCP server - Render, Docker<br/>tool registry, pipeline orchestrator, execution logs]
+  MCP -->|API| Groq[Groq<br/>gpt-oss]
 ```
 
 ## Tech stack
